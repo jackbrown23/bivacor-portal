@@ -1,0 +1,221 @@
+.room-editor {
+  --ed-ink: #172f40;
+  --ed-muted: #526979;
+  --ed-rule: #d9e3e7;
+  --ed-accent: #046d65;
+  --ed-pad: clamp(16px, 4vw, 26px);
+  width: min(590px, 95vw);
+  max-width: 100vw;
+  margin: auto;
+  padding: 0;
+  border: none;
+  border-radius: 18px;
+  color: var(--ed-ink);
+  background: white;
+  box-shadow: 0 30px 90px rgb(11 34 46 / 22%);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.room-editor::backdrop {
+  background: rgb(12 35 48 / 52%);
+}
+.room-editor form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  max-height: 88dvh;
+  margin: 0;
+}
+.room-editor .ed-head,
+.room-editor .ed-actions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+  padding: 14px var(--ed-pad);
+}
+.room-editor .ed-head {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--ed-rule);
+}
+.room-editor h2 {
+  margin: 0;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+  color: inherit;
+}
+.room-editor .ed-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 17px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 21px var(--ed-pad);
+}
+.room-editor .ed-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.room-editor label,
+.room-editor legend {
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ed-ink);
+}
+.room-editor small {
+  display: block;
+  color: var(--ed-muted);
+  font-weight: 400;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.room-editor :is(input:not([type="checkbox"]), textarea, select) {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: 41px;
+  border: 1px solid #bdcdd5;
+  border-radius: 8px;
+  background: white;
+  color: var(--ed-ink);
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+.room-editor textarea {
+  resize: vertical;
+}
+.room-editor input[type="file"] {
+  border-style: dashed;
+  padding: 14px;
+}
+.room-editor :focus-visible {
+  outline: 3px solid #77cabe;
+  outline-offset: 1px;
+}
+.room-editor fieldset {
+  display: grid;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  gap: 9px;
+}
+.room-editor legend {
+  padding: 0;
+  margin-bottom: 8px;
+}
+.room-editor .ed-options {
+  max-height: 155px;
+  overflow: auto;
+  padding: 4px;
+}
+.room-editor .ed-check {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow-wrap: anywhere;
+  padding: 5px 0;
+  cursor: pointer;
+}
+.room-editor input[type="checkbox"] {
+  margin: 0;
+  width: 17px;
+  height: 17px;
+  flex: none;
+  accent-color: var(--ed-accent);
+}
+.room-editor .ed-share {
+  border-top: 1px solid var(--ed-rule);
+  padding: 10px var(--ed-pad);
+}
+.room-editor .ed-share:has(:checked) {
+  background: #edf7f5;
+}
+.room-editor button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  border: 0;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ed-muted);
+  background: transparent;
+  cursor: pointer;
+}
+.room-editor button:hover {
+  color: var(--ed-ink);
+  background: #edf3f6;
+}
+.room-editor .ed-switch {
+  display: flex;
+  background: #eef4f6;
+  padding: 4px;
+  border-radius: 10px;
+}
+.room-editor .ed-switch button {
+  flex: 1;
+  padding: 5px;
+  min-height: 33px;
+}
+.room-editor button[aria-pressed="true"] {
+  color: var(--ed-accent);
+  background: white;
+  box-shadow: 0 1px 3px rgb(11 34 46 / 12%);
+}
+.room-editor .ed-actions {
+  border-top: 1px solid var(--ed-rule);
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+.room-editor .ed-archive {
+  margin-right: auto;
+  padding-inline: 5px;
+}
+.room-editor .ed-save {
+  background: var(--ed-accent);
+  color: white;
+  padding-inline: 16px;
+}
+.room-editor .ed-save:hover {
+  background: #065852;
+  color: white;
+}
+.room-editor button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+.room-editor [role="alert"] {
+  margin: 0;
+  padding: 9px var(--ed-pad);
+  color: #962819;
+  background: #fff3f0;
+}
+@media (max-width: 500px) {
+  .room-editor .ed-pair {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room-editor :is(input:not([type="checkbox"]), textarea, select) {
+    font-size: 16px;
+  }
+  .room-editor .ed-actions {
+    gap: 3px;
+    padding: 10px;
+  }
+  .room-editor .ed-save {
+    padding-inline: 10px;
+  }
+}
